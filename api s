@@ -1,0 +1,49 @@
+import requests
+import pandas as pd
+import json
+
+def collect_from_api(api_endpoint="https://api.example.com/inventory/products"):
+    """
+    Simulates making an HTTP GET request to an API endpoint to retrieve data.
+    """
+    print("\n--- 2. API COLLECTION WORKFLOW ---")
+    print(f"Attempting GET request to: {api_endpoint}")
+
+    # 1. Simulate API Response (In a real scenario, this would be requests.get(api_endpoint))
+    try:
+        # Simulated JSON response mimicking the API's return structure
+        simulated_response = {
+            "status": "success",
+            "count": 5,
+            "products": [
+                {"item_name": "Laptop", "stock": 50, "last_updated": "2023-10-20"},
+                {"item_name": "Mouse", "stock": 100, "last_updated": "2023-10-21"},
+                {"item_name": "Keyboard", "stock": 75, "last_updated": "2023-10-22"},
+                {"item_name": "Webcam", "stock": 0, "last_updated": "2023-10-23"}, # Low stock/error data
+                {"item_name": "Monitor", "stock": 150, "last_updated": "2023-10-24"}
+            ]
+        }
+        
+        # In a real scenario, requests.get().json() would replace the 'simulated_response'
+        api_data = simulated_response
+
+        if api_data.get("status") != "success":
+            raise Exception("API status error.")
+
+        # 2. Extract the Data List (Handling the API's structure)
+        data_list = api_data.get("products")
+        if not data_list:
+            raise Exception("API response structure missing 'products' list.")
+
+        # 3. Data Collection (Converting the list of dictionaries to a DataFrame)
+        df_api = pd.DataFrame(data_list)
+        print("\nAPI Data Collected Successfully:")
+        return df_api
+        
+    except Exception as e:
+        print(f"Error during API data retrieval: {e}")
+        return None
+
+# Execute the API collection function
+df_api_output = collect_from_api()
+print(df_api_output)
